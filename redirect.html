@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitação recebida | Erick Magalhães Advocacia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101D32">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/tracking.js"></script>
+</head>
+<body class="plain">
+<main class="thanks">
+  <span class="glow glow--gold" style="right:-160px;top:-120px" aria-hidden="true"></span>
+  <span class="glow glow--blue" style="left:-260px;bottom:-240px" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="thanks__box">
+      <img src="assets/img/logo-em.webp" width="240" height="192" alt="Erick Magalhães Advocacia e Consultoria Jurídica" style="width:92px;height:auto;margin-bottom:8px">
+      <svg class="check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="m15 24.500 6 6 12-13"/></svg>
+      <h1 class="h2" id="titulo">Recebemos suas informações.</h1>
+      <p id="texto">Em instantes você será direcionado ao WhatsApp do escritório para continuar o atendimento.</p>
+      <div class="spinner" id="spinner" role="status" aria-label="Carregando"></div>
+      <a class="btn" id="ir" href="#" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.18 8.18 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24Z"/></svg>
+        Abrir o WhatsApp agora
+      </a>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var SITE = window.SITE || {}, EM = window.EM;
+  var lead = EM.read("em_lead");
+  var fresh = lead && lead.event_id && (Date.now() - (lead.ts || 0) < 30 * 60 * 1000);
+
+  // Acesso direto, sem envio de formulário: volta para a página, sem registrar conversão.
+  if (!fresh) { location.replace("/" + location.search + "#formulario"); return; }
+
+  var msg = (lead.nome ? "Olá, sou " + lead.nome + ". " : "Olá. ") +
+    "Preenchi o formulário pelo site e gostaria de conversar sobre " + (lead.frase || "o meu caso") + ".";
+  var url = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(msg);
+  var btn = document.getElementById("ir");
+  btn.href = url;
+
+  // Conversão: uma única vez por envio (recarregar a página não repete).
+  if (!lead.convertido) {
+    EM.track("lead_submit_success", { event_id: lead.event_id, servico: lead.servico, servico_slug: lead.servico_slug });
+    lead.convertido = true;
+    EM.write("em_lead", lead);
+  }
+
+  var foi = false;
+  function ir() {
+    if (foi) return; foi = true;
+    if (!lead.redirecionado) {
+      EM.track("whatsapp_redirect", { servico: lead.servico, servico_slug: lead.servico_slug });
+      lead.redirecionado = true;
+      EM.write("em_lead", lead);
+    }
+    document.getElementById("spinner").hidden = true;
+    document.getElementById("texto").textContent = "Se o WhatsApp não abrir automaticamente, use o botão abaixo.";
+    btn.hidden = false;
+    location.href = url;
+  }
+  btn.addEventListener("click", function () { foi = true; });
+  setTimeout(ir, 3000);
+})();
+</script>
+</body>
+</html>

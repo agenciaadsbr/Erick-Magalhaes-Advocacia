@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade | Erick Magalhães Advocacia</title>
+<meta name="description" content="Como o escritório Erick Magalhães Advocacia coleta, utiliza e protege os dados pessoais enviados pelo site, conforme a LGPD.">
+<link rel="canonical" href="https://ericmagalhaes.adv.br/privacidade">
+<meta name="theme-color" content="#101D32">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js"></script>
+</head>
+<body class="plain">
+<header class="header header--solid">
+  <div class="wrap header__in">
+    <a class="brand" href="/" aria-label="Erick Magalhães Advocacia, página inicial">
+      <img class="brand__mark" src="assets/img/logo-em.webp" width="240" height="192" alt="">
+      <span class="brand__text"><span class="brand__name">Erick Magalhães</span><span class="brand__sub">Advocacia e Consultoria Jurídica</span></span>
+    </a>
+    <a class="btn btn--sm" href="/#formulario">Voltar ao site</a>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap doc__in">
+    <h1 class="h2">Política de Privacidade</h1>
+    <p>Esta política explica como o escritório Erick Magalhães Advocacia trata os dados pessoais enviados por este site, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+    <h2>Quem é o responsável pelos dados</h2>
+    <p>O controlador dos dados é o escritório Erick Magalhães Advocacia, com atuação no estado do Rio de Janeiro. <span id="pp-oab"></span></p>
+
+    <h2>Quais dados são coletados</h2>
+    <ul>
+      <li>Dados informados no formulário: nome e número de WhatsApp, além do assunto de interesse selecionado na página, quando houver.</li>
+      <li>Dados de navegação: página acessada, origem da visita, parâmetros de campanha (UTM), identificadores de clique de anúncios e informações técnicas do navegador.</li>
+    </ul>
+
+    <h2>Para que os dados são utilizados</h2>
+    <ul>
+      <li>Entrar em contato com você pelo WhatsApp sobre a solicitação enviada.</li>
+      <li>Realizar a análise inicial da situação informada.</li>
+      <li>Medir o desempenho do site e das campanhas de divulgação do escritório.</li>
+    </ul>
+
+    <h2>Base legal</h2>
+    <p>O tratamento ocorre com o seu consentimento, manifestado no envio do formulário, e para a realização de procedimentos preliminares a um eventual contrato de prestação de serviços advocatícios, a seu pedido.</p>
+
+    <h2>Com quem os dados são compartilhados</h2>
+    <p>Os dados não são vendidos. Eles podem ser processados por fornecedores que prestam serviços ao escritório, como hospedagem do site, armazenamento de dados, atendimento por WhatsApp e ferramentas de mensuração e anúncios (por exemplo, Meta e Google), sempre limitados às finalidades descritas acima.</p>
+
+    <h2>Por quanto tempo os dados são mantidos</h2>
+    <p>Os dados são mantidos pelo tempo necessário para o atendimento da sua solicitação e para o cumprimento de obrigações legais e profissionais. Depois disso, são eliminados ou anonimizados.</p>
+
+    <h2>Cookies e ferramentas de mensuração</h2>
+    <p>O site pode utilizar cookies e tecnologias semelhantes para entender como as páginas são utilizadas e para medir resultados de campanhas. Você pode bloquear cookies nas configurações do seu navegador.</p>
+
+    <h2>Seus direitos</h2>
+    <p>Você pode solicitar a confirmação do tratamento, o acesso, a correção ou a eliminação dos seus dados, além de revogar o consentimento a qualquer momento.</p>
+
+    <h2>Como entrar em contato</h2>
+    <p>Pedidos relacionados aos seus dados podem ser enviados pelo WhatsApp (21) 99729-2973. <span id="pp-email"></span></p>
+
+    <h2>Atualizações</h2>
+    <p>Esta política pode ser atualizada para refletir mudanças no site ou na legislação. A versão vigente estará sempre disponível nesta página.</p>
+  </div>
+</main>
+
+<footer class="footer" style="padding-bottom:48px">
+  <div class="wrap">
+    <p>© <span id="ano">2026</span> Erick Magalhães Advocacia.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var a = (window.SITE && window.SITE.advogado) || {};
+  document.getElementById("ano").textContent = new Date().getFullYear();
+  if (a.oab) document.getElementById("pp-oab").textContent = "Advogado responsável: " + (a.nomeCompleto || "Erick Magalhães") + ", " + a.oab + ".";
+  if (a.email) document.getElementById("pp-email").textContent = "E-mail: " + a.email + ".";
+})();
+</script>
+</body>
+</html>

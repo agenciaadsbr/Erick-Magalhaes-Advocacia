@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads | Erick Magalhães Advocacia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<script src="assets/js/config.js"></script>
+<style>
+  :root { --bg: #0A0A0A; --card: #171717; --line: #262626; --line-2: #333; --text: #F5F5F5; --muted: #A3A3A3; --dim: #737373; --visits: #8AB4F8; --leads: #86EFAC; --conv: #E9D9AE; --err: #F87171; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; color: var(--text); }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .btn { background: transparent; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background-color .15s, border-color .15s; }
+  .btn:hover { background: #1F1F1F; border-color: #525252; }
+  .btn:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--conv); outline-offset: 2px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .top > div { min-width: 0; }
+  .card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .card__body { padding: 16px 18px; }
+  .range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--dim); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+  .range input { background: #0F0F0F; border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 8px; font-size: 12px; color-scheme: dark; }
+  .chart { position: relative; width: 100%; height: 280px; }
+  .chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .chart text { fill: var(--dim); font-size: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 12px 18px 16px; color: var(--muted); font-size: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+  .tip { position: absolute; pointer-events: none; background: #0F0F0F; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -110%); z-index: 2; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--dim); padding: 10px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.muted { color: var(--muted); }
+  .empty { padding: 34px 18px; text-align: center; color: var(--dim); }
+  .wa { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 7px; color: var(--text); text-decoration: none; font-size: 12px; }
+  .wa:hover { background: #1F1F1F; border-color: #525252; }
+  .wa svg { width: 14px; height: 14px; color: var(--leads); }
+  .login { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+  .login .card { width: 100%; max-width: 360px; padding: 26px 24px; }
+  .login label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--dim); margin: 16px 0 6px; }
+  .login input { width: 100%; background: #0F0F0F; border: 1px solid var(--line-2); border-radius: 8px; padding: 11px 12px; font-size: 14px; }
+  .login .btn { width: 100%; margin-top: 20px; padding: 12px; background: var(--text); color: #0A0A0A; border-color: var(--text); }
+  .login .btn:hover { background: #E5E5E5; }
+  .msg { color: var(--err); font-size: 12px; margin-top: 12px; min-height: 18px; }
+  .note { color: var(--dim); font-size: 12px; padding: 0 18px 14px; }
+  @media (min-width: 900px) { .wrap { padding: 36px 28px 80px; } .chart { height: 320px; } }
+</style>
+</head>
+<body>
+
+<main class="login" id="login" hidden>
+  <form class="card" id="login-form" autocomplete="on">
+    <h1>LEADS — ERICK MAGALHÃES ADVOCACIA</h1>
+    <p class="sub">Acesso restrito</p>
+    <label for="user">USUÁRIO</label>
+    <input id="user" name="username" type="text" autocomplete="username" autocapitalize="none" required>
+    <label for="pass">SENHA</label>
+    <input id="pass" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="login-btn">ENTRAR</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </form>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <div class="top">
+    <div>
+      <h1>LEADS — ERICK MAGALHÃES ADVOCACIA</h1>
+      <p class="sub" id="total">Carregando…</p>
+    </div>
+    <button class="btn" type="button" id="logout">SAIR</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card__head">
+        <h2>Evolução diária</h2>
+        <div class="range">
+          <label for="de">DE</label><input type="date" id="de">
+          <label for="ate">ATÉ</label><input type="date" id="ate">
+        </div>
+      </div>
+      <div class="card__body">
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--visits)"></i>Visitas</span>
+        <span><i style="background:var(--leads)"></i>Cadastros</span>
+        <span><i style="background:var(--conv)"></i>Taxa de conversão (%)</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><h2>Conversão por LP</h2></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>LP</th><th class="num">VISITAS</th><th class="num">LEADS</th><th class="num">CONV.</th></tr></thead>
+          <tbody id="t-conv"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><h2>Leads</h2></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>NOME</th><th>WHATSAPP</th><th>LP</th><th>ASSUNTO</th><th>ORIGEM</th><th>DATA</th><th>AÇÃO</th></tr></thead>
+          <tbody id="t-leads"></tbody>
+        </table>
+      </div>
+      <p class="note" id="note" hidden></p>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var CFG = window.SITE || {};
+  var URL_ = CFG.supabaseUrl, KEY = CFG.supabaseAnonKey, SITE_ID = CFG.site;
+  var CLIENTE = "Erick Magalhães Advocacia";
+  // O login exibido é "Admin"; por trás, autentica no Supabase Auth com este e-mail.
+  var USERS = { admin: "admin@" + SITE_ID + ".adsbr.internal" };
+  var SKEY = "em_dash_session";
+  var LIMIT = 5000;
+  var $ = function (id) { return document.getElementById(id); };
+  var session = null, visits = [], leads = [];
+
+  function save(s) { session = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) { return null; } }
+
+  function auth(body, grant) {
+    return fetch(URL_ + "/auth/v1/token?grant_type=" + grant, {
+      method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error_description || j.msg || "erro"); return j; }); })
+      .then(function (j) { save({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in - 60) * 1000 }); return session; });
+  }
+  function ensure() {
+    if (!session) return Promise.reject(new Error("sem sessão"));
+    if (Date.now() < session.expires_at) return Promise.resolve(session);
+    return auth({ refresh_token: session.refresh_token }, "refresh_token");
+  }
+  function get(table, cols) {
+    return ensure().then(function (s) {
+      return fetch(URL_ + "/rest/v1/" + table + "?select=" + cols + "&site=eq." + encodeURIComponent(SITE_ID) + "&order=created_at.desc&limit=" + LIMIT, {
+        headers: { apikey: KEY, Authorization: "Bearer " + s.access_token }
+      });
+    }).then(function (r) { if (r.status === 401) throw new Error("401"); if (!r.ok) throw new Error("status " + r.status); return r.json(); });
+  }
+
+  function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; $("login-msg").textContent = msg || ""; }
+  function showApp() { $("login").hidden = true; $("app").hidden = false; }
+
+  $("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var u = $("user").value.trim().toLowerCase(), p = $("pass").value;
+    var email = USERS[u] || (u.indexOf("@") > 0 ? u : null);
+    if (!email) { $("login-msg").textContent = "Usuário ou senha incorretos."; return; }
+    $("login-btn").disabled = true; $("login-msg").textContent = "";
+    auth({ email: email, password: p }, "password").then(function () { $("pass").value = ""; showApp(); return refresh(); })
+      .catch(function () { $("login-msg").textContent = "Usuário ou senha incorretos."; })
+      .then(function () { $("login-btn").disabled = false; });
+  });
+  $("logout").addEventListener("click", function () {
+    var s = session; save(null); showLogin("");
+    if (s) fetch(URL_ + "/auth/v1/logout", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access_token } }).catch(function () {});
+  });
+
+  /* ---------- dados ---------- */
+  function dayKey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fmtDay(k) { var p = k.split("-"); return p[2] + "/" + p[1]; }
+  function fmtDate(iso) { var d = new Date(iso); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function fmtPhone(w) { var d = String(w || "").replace(/\D/g, ""); if (d.length > 11 && d.indexOf("55") === 0) d = d.slice(2); return d.length >= 10 ? "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4) : (w || ""); }
+  function waUrl(l) {
+    var d = String(l.whatsapp || "").replace(/\D/g, ""); if (d.length <= 11) d = "55" + d;
+    var msg = "Olá, " + l.nome + ". Recebemos seu contato através da " + CLIENTE + " e gostaria de dar continuidade ao seu atendimento.";
+    return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg);
+  }
+  function pct(a, b) { return b > 0 ? (a / b * 100) : 0; }
+  function fmtPct(v) { return v.toFixed(1).replace(".", ",") + "%"; }
+  function cell(tr, text, cls) { var td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+  function emptyRow(tbody, cols, text) { var tr = document.createElement("tr"), td = document.createElement("td"); td.colSpan = cols; td.className = "empty"; td.textContent = text; tr.appendChild(td); tbody.appendChild(tr); }
+
+  function inRange(iso) { var k = dayKey(new Date(iso)); return k >= $("de").value && k <= $("ate").value; }
+
+  function render() {
+    var v = visits.filter(function (x) { return inRange(x.created_at); });
+    var l = leads.filter(function (x) { return inRange(x.created_at); });
+    $("total").textContent = leads.length === 1 ? "1 lead no total" : leads.length + " leads no total";
+
+    // Conversão por LP
+    var tc = $("t-conv"); tc.innerHTML = "";
+    if (!v.length && !l.length) emptyRow(tc, 4, "Nenhum dado encontrado");
+    else { var tr = document.createElement("tr"); cell(tr, SITE_ID); cell(tr, String(v.length), "num"); cell(tr, String(l.length), "num"); cell(tr, fmtPct(pct(l.length, v.length)), "num"); tc.appendChild(tr); }
+
+    // Leads
+    var tl = $("t-leads"); tl.innerHTML = "";
+    if (!l.length) emptyRow(tl, 7, "Nenhum lead encontrado");
+    l.forEach(function (x) {
+      var tr = document.createElement("tr");
+      cell(tr, x.nome || ""); cell(tr, fmtPhone(x.whatsapp)); cell(tr, x.site || SITE_ID, "muted"); cell(tr, x.servico || "—", "muted"); cell(tr, x.origem || "—", "muted"); cell(tr, fmtDate(x.created_at), "muted");
+      var td = document.createElement("td"), a = document.createElement("a");
+      a.className = "wa"; a.href = waUrl(x); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>';
+      a.appendChild(document.createTextNode("WhatsApp")); td.appendChild(a); tr.appendChild(td); tl.appendChild(tr);
+    });
+    var note = $("note");
+    note.hidden = !(visits.length >= LIMIT || leads.length >= LIMIT);
+    note.textContent = "Exibindo os " + LIMIT + " registros mais recentes.";
+    chart(v, l);
+  }
+
+  /* ---------- gráfico (SVG) ---------- */
+  function chart(v, l) {
+    var box = $("chart"); box.innerHTML = "";
+    var de = new Date($("de").value + "T00:00:00"), ate = new Date($("ate").value + "T00:00:00");
+    if (isNaN(de) || isNaN(ate) || de > ate) { box.innerHTML = '<div class="empty">Período inválido</div>'; return; }
+    var days = [], map = {};
+    for (var d = new Date(de); d <= ate && days.length < 400; d.setDate(d.getDate() + 1)) { var k = dayKey(d); days.push(k); map[k] = { v: 0, l: 0 }; }
+    v.forEach(function (x) { var k = dayKey(new Date(x.created_at)); if (map[k]) map[k].v++; });
+    l.forEach(function (x) { var k = dayKey(new Date(x.created_at)); if (map[k]) map[k].l++; });
+    if (!v.length && !l.length) { box.innerHTML = '<div class="empty">Nenhum dado encontrado</div>'; return; }
+
+    var W = box.clientWidth || 800, H = box.clientHeight || 280, m = { t: 12, r: 44, b: 26, l: 36 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, n = days.length;
+    var maxC = Math.max(1, Math.max.apply(null, days.map(function (k) { return Math.max(map[k].v, map[k].l); })));
+    var step = Math.max(1, Math.ceil(maxC / 4)); maxC = step * 4;
+    var maxP = Math.max(10, Math.ceil(Math.max.apply(null, days.map(function (k) { return pct(map[k].l, map[k].v); })) / 10) * 10);
+    if (maxP > 100) maxP = 100;
+    var X = function (i) { return m.l + (n === 1 ? iw / 2 : iw * i / (n - 1)); };
+    var Yc = function (val) { return m.t + ih - ih * val / maxC; };
+    var Yp = function (val) { return m.t + ih - ih * Math.min(val, maxP) / maxP; };
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Evolução diária de visitas, cadastros e taxa de conversão");
+    function el(name, attrs, text) { var e = document.createElementNS(NS, name); for (var a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
+    for (var g = 0; g <= 4; g++) {
+      var y = m.t + ih - ih * g / 4;
+      el("line", { x1: m.l, x2: m.l + iw, y1: y, y2: y, stroke: "#262626", "stroke-width": 1 });
+      el("text", { x: m.l - 8, y: y + 4, "text-anchor": "end" }, String(step * g));
+      el("text", { x: m.l + iw + 8, y: y + 4, "text-anchor": "start" }, Math.round(maxP * g / 4) + "%");
+    }
+    var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 64))));
+    days.forEach(function (k, i) { if (i % every === 0 || i === n - 1 && (n - 1) % every > every / 2) el("text", { x: X(i), y: H - 6, "text-anchor": "middle" }, fmtDay(k)); });
+    function line(color, fy) {
+      var pts = days.map(function (k, i) { return X(i).toFixed(1) + "," + fy(map[k]).toFixed(1); });
+      el("polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      if (n <= 45) days.forEach(function (k, i) { el("circle", { cx: X(i), cy: fy(map[k]), r: 3, fill: "#171717", stroke: color, "stroke-width": 2 }); });
+    }
+    line("#8AB4F8", function (o) { return Yc(o.v); });
+    line("#86EFAC", function (o) { return Yc(o.l); });
+    line("#E9D9AE", function (o) { return Yp(pct(o.l, o.v)); });
+    var guide = el("line", { y1: m.t, y2: m.t + ih, stroke: "#525252", "stroke-width": 1, visibility: "hidden" });
+    box.appendChild(svg);
+    var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip);
+    function move(e) {
+      var r = box.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+      var i = Math.max(0, Math.min(n - 1, Math.round(n === 1 ? 0 : (px - m.l) / iw * (n - 1)))), o = map[days[i]];
+      guide.setAttribute("x1", X(i)); guide.setAttribute("x2", X(i)); guide.setAttribute("visibility", "visible");
+      tip.hidden = false; tip.innerHTML = "";
+      var b = document.createElement("b"); b.textContent = fmtDay(days[i]); tip.appendChild(b);
+      tip.appendChild(document.createTextNode("Visitas: " + o.v)); tip.appendChild(document.createElement("br"));
+      tip.appendChild(document.createTextNode("Cadastros: " + o.l)); tip.appendChild(document.createElement("br"));
+      tip.appendChild(document.createTextNode("Conversão: " + fmtPct(pct(o.l, o.v))));
+      var left = X(i) * (r.width / W); tip.style.left = Math.max(70, Math.min(r.width - 70, left)) + "px"; tip.style.top = Math.max(70, Yc(Math.max(o.v, o.l)) * (r.height / H)) + "px";
+    }
+    box.onpointermove = move; box.onpointerdown = move;
+    box.onpointerleave = function () { tip.hidden = true; guide.setAttribute("visibility", "hidden"); };
+  }
+
+  function refresh() {
+    $("total").textContent = "Carregando…";
+    return Promise.all([get("lp_visits", "created_at,path"), get("lp_leads", "nome,whatsapp,origem,servico,site,created_at")])
+      .then(function (r) { visits = r[0]; leads = r[1]; render(); })
+      .catch(function (e) {
+        if (String(e.message).indexOf("401") >= 0 || /sess|refresh|token/i.test(e.message)) { save(null); showLogin("Sessão expirada. Entre novamente."); }
+        else $("total").textContent = "Não foi possível carregar os dados. Atualize a página.";
+      });
+  }
+
+  var hoje = new Date(), ini = new Date(); ini.setDate(ini.getDate() - 29);
+  $("de").value = dayKey(ini); $("ate").value = dayKey(hoje);
+  $("de").addEventListener("change", render); $("ate").addEventListener("change", render);
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (!$("app").hidden) render(); }, 150); });
+
+  session = load();
+  if (session) { showApp(); refresh(); } else showLogin("");
+})();
+</script>
+</body>
+</html>

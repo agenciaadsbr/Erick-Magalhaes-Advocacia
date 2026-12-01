@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /redirect
+Disallow: /dashboard
+
+Sitemap: https://ericmagalhaes.adv.br/sitemap.xml
