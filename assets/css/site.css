@@ -83,7 +83,7 @@ section[id] { scroll-margin-top: 76px; }
 
 /* Botões */
 .btn {
-  position: relative; overflow: hidden; isolation: isolate;
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; padding: 14px 26px; border: 0; border-radius: var(--r-sm); cursor: pointer;
   background: linear-gradient(180deg, #21A257 0%, #17813F 100%); color: #fff;
@@ -91,12 +91,6 @@ section[id] { scroll-margin-top: 76px; }
   box-shadow: 0 10px 26px -12px rgba(23, 129, 63, .9), inset 0 1px 0 rgba(255, 255, 255, .22);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.btn::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .34) 50%, transparent 65%);
-  transform: translateX(-120%); animation: shine 4.2s var(--ease) infinite;
-}
-@keyframes shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(23, 129, 63, .95), inset 0 1px 0 rgba(255, 255, 255, .22); }
 .btn:active { transform: translateY(0); }
 .btn svg { width: 21px; height: 21px; flex: none; }
